@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>贪吃蛇</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <header class="header">
+      <h1 class="title">🐍 贪吃蛇</h1>
+      <div class="score-board">
+        <div class="score-item">
+          <span class="score-label">得分</span>
+          <span class="score-value" id="score">0</span>
+        </div>
+        <div class="score-item">
+          <span class="score-label">最高分</span>
+          <span class="score-value" id="best-score">0</span>
+        </div>
+        <div class="score-item">
+          <span class="score-label">等级</span>
+          <span class="score-value" id="level">1</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="game-area">
+      <canvas id="game-canvas" width="400" height="400"></canvas>
+
+      <!-- 开始界面 -->
+      <div class="overlay" id="start-screen">
+        <div class="overlay-box">
+          <h2>贪吃蛇</h2>
+          <p class="hint">吃食物让蛇变长，不要撞墙或咬到自己！</p>
+          <div class="controls-hint">
+            <span>⬆⬇⬅➡ / WASD 控制方向</span>
+            <span>P / Space 暂停</span>
+          </div>
+          <button class="btn btn-primary" id="start-btn">开始游戏</button>
+        </div>
+      </div>
+
+      <!-- 暂停界面 -->
+      <div class="overlay hidden" id="pause-screen">
+        <div class="overlay-box">
+          <h2>已暂停</h2>
+          <button class="btn btn-primary" id="resume-btn">继续游戏</button>
+        </div>
+      </div>
+
+      <!-- 游戏结束界面 -->
+      <div class="overlay hidden" id="gameover-screen">
+        <div class="overlay-box">
+          <h2>游戏结束</h2>
+          <p class="final-score">本局得分：<strong id="final-score">0</strong></p>
+          <p class="new-record hidden" id="new-record-label">🎉 新纪录！</p>
+          <button class="btn btn-primary" id="restart-btn">再来一局</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="mobile-controls">
+        <button class="ctrl-btn" data-dir="up">▲</button>
+        <div class="ctrl-row">
+          <button class="ctrl-btn" data-dir="left">◀</button>
+          <button class="ctrl-btn" data-dir="down">▼</button>
+          <button class="ctrl-btn" data-dir="right">▶</button>
+        </div>
+      </div>
+      <button class="btn btn-secondary" id="pause-btn">⏸ 暂停</button>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
